@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | NexGen Mobiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="background-blobs">
+        <div class="blob blob-1 auth-blob-1"></div>
+        <div class="blob blob-2 auth-blob-2"></div>
+    </div>
+
+    <div class="auth-container">
+        <a href="{{ url_for('index') }}" class="back-link">&larr; Back to Store</a>
+        <div class="auth-card">
+            <div class="logo auth-logo">NexGen<span>Mobiles</span></div>
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join the future of mobile technology</p>
+
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required autocomplete="name">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign Up &rarr;</button>
+            </form>
+            <p class="auth-footer">Already have an account? <a href="{{ url_for('login') }}">Log In</a></p>
+        </div>
+    </div>
+</body>
+</html>

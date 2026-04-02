@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Mobiles | Future Tech Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <div class="logo">NexGen<span>Mobiles</span></div>
+        <nav>
+            <a href="{{ url_for('index') }}" class="active">Home</a>
+            <a href="#">Shop</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+                <a href="#" class="user-greeting">Welcome, {{ session['username'] }}</a>
+                <a href="{{ url_for('logout') }}" class="btn-outline">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn-outline">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover Your Next Device</h1>
+            <p>Explore our premium collection of next-generation smartphones carefully curated for power-users, creators, and gamers.</p>
+        </section>
+
+        <section class="products-grid">
+            {% for mobile in mobiles %}
+            <div class="product-card">
+                <div class="card-image">
+                    <img src="{{ mobile.image_url }}" alt="{{ mobile.name }}">
+                </div>
+                <div class="card-content">
+                    <span class="brand-badge">{{ mobile.brand }}</span>
+                    <h2>{{ mobile.name }}</h2>
+                    <p class="description">{{ mobile.description }}</p>
+                    <div class="price-action">
+                        <span class="price">${{ "%.2f"|format(mobile.price) }}</span>
+                        <a href="{{ url_for('book', mobile_id=mobile._id|string) }}" class="buy-btn" style="text-decoration:none; display:inline-block; text-align:center;">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="no-items">Currently, there are no mobiles in stock.</p>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 NexGen Mobiles. All rights reserved.</p>
+    </footer>
+</body>
+</html>

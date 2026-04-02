@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | NexGen Mobiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .bookings-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            flex: 1;
+            width: 100%;
+        }
+        .bookings-header {
+            margin-bottom: 3rem;
+        }
+        .bookings-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        .bookings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .booking-row {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .booking-row:hover {
+            transform: translateY(-2px);
+            background: rgba(30, 41, 59, 0.6);
+        }
+        .booking-img-wrap {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .booking-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .booking-info {
+            flex: 1;
+        }
+        .booking-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .booking-details {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .booking-details div strong {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .booking-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: var(--card-bg);
+            border: 1px dashed var(--card-border);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <div class="logo">NexGen<span>Mobiles</span></div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('index') }}">Shop</a>
+            <a href="{{ url_for('my_bookings') }}" class="active">My Bookings</a>
+            <a href="#" class="user-greeting">Welcome, {{ session['username'] }}</a>
+            <a href="{{ url_for('logout') }}" class="btn-outline">Logout</a>
+        </nav>
+    </header>
+
+    <div class="bookings-container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="bookings-header">
+            <h1>Your Reservations</h1>
+            <p style="color: var(--text-secondary);">Manage and view your upcoming tech.</p>
+        </div>
+
+        {% if bookings %}
+            <div class="bookings-list">
+                {% for booking in bookings %}
+                <div class="booking-row">
+                    <div class="booking-img-wrap">
+                        <img src="{{ booking.mobile_image }}" alt="{{ booking.mobile_name }}">
+                    </div>
+                    <div class="booking-info">
+                        <span class="brand-badge">{{ booking.mobile_brand }}</span>
+                        <h3>{{ booking.mobile_name }}</h3>
+                        <div class="booking-details">
+                            <div>
+                                <strong>Date Booked</strong>
+                                {{ booking.booking_date }}
+                            </div>
+                            <div>
+                                <strong>Shipping To</strong>
+                                {{ booking.shipping_address }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-price">
+                        ${{ "%.2f"|format(booking.mobile_price) }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">No Bookings Found</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">You haven't reserved any futuristic devices yet.</p>
+                <a href="{{ url_for('index') }}" class="btn-outline" style="text-decoration:none;">Explore Store</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NexGen Mobiles. All rights reserved.</p>
+    </footer>
+</body>
+</html>

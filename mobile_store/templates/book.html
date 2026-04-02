@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book {{ mobile.name }} | NexGen Mobiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .booking-details-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+        .booking-details-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .booking-details-content {
+            text-align: left;
+        }
+        .booking-details-content h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .booking-details-content p { color: var(--text-secondary); }
+        .booking-details-content .price { font-size: 1.25rem; font-weight: 800; color: var(--accent-color); }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="background-blobs">
+        <div class="blob blob-1 auth-blob-1"></div>
+        <div class="blob blob-2 auth-blob-2"></div>
+    </div>
+
+    <div class="auth-container" style="max-width: 550px;">
+        <a href="{{ url_for('index') }}" class="back-link">&larr; Cancel Booking</a>
+        <div class="auth-card">
+            <h2>Complete Booking</h2>
+            <p class="auth-subtitle">Confirm your shipping and contact details</p>
+
+            <div class="booking-details-card">
+                <img src="{{ mobile.image_url }}" alt="{{ mobile.name }}" class="booking-details-img">
+                <div class="booking-details-content">
+                    <span class="brand-badge" style="margin-bottom:0.25rem;">{{ mobile.brand }}</span>
+                    <h3>{{ mobile.name }}</h3>
+                    <p class="price">${{ "%.2f"|format(mobile.price) }}</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('book', mobile_id=mobile._id|string) }}">
+                <div class="input-group">
+                    <label for="address">Shipping Address</label>
+                    <input type="text" id="address" name="address" required placeholder="123 Future Tech Ave...">
+                </div>
+                <div class="input-group">
+                    <label for="phone">Contact Phone</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+1 555-0199">
+                </div>
+                <button type="submit" class="auth-submit-btn">Confirm Reservation &rarr;</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
